@@ -1,0 +1,20 @@
+# Otros proyectos mezclados en esta carpeta
+email-automation/
+four20-game/
+inkhouse-studio/
+semillas-estelares-(4.2)/
+SemillasEstelares/
+servicios-elegantes-bogota/
+smokeshop-template/
+
+# Empaques y videos originales pesados (no usados en la web)
+*.zip
+hero-video.mp4
+herovideo2.mp4
+*.tmp.mp4
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

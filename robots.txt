@@ -1,0 +1,50 @@
+# robots.txt para CENTRALASER
+# https://centralaser.com/robots.txt
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://centralaser.com/sitemap.xml
+
+# Bloquear archivos de desarrollo (si existen)
+Disallow: /email-automation/
+Disallow: /*.md
+Disallow: /*.txt
+Disallow: /INSTRUCCIONES_IMAGENES.md
+Disallow: /ARCHIVOS_NEcesarios.txt
+Disallow: /ANALISIS_PROFESIONAL_FALTANTE.md
+
+# Permitir recursos importantes
+Allow: /index.html
+Allow: /logo.png
+Allow: /maquina-laser.jpg
+Allow: /styles.css
+Allow: /script.js
+Allow: /chatbot.js
+Allow: /form-handler.js
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

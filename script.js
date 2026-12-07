@@ -7,6 +7,16 @@
 
 // Esperar a que el DOM esté completamente cargado
 document.addEventListener('DOMContentLoaded', function() {
+
+    document.querySelectorAll('img').forEach(function (img) {
+        img.addEventListener('error', function () {
+            img.style.display = 'none';
+            const next = img.nextElementSibling;
+            if (next && next.classList.contains('service-expand-media-fallback')) {
+                next.hidden = false;
+            }
+        });
+    });
     
     // ============================================
     // MANEJO DE IMÁGENES Y VIDEOS FALTANTES

@@ -3,48 +3,16 @@
 
 User-agent: *
 Allow: /
+Allow: /.well-known/security.txt
 
-# Sitemap
-Sitemap: https://centralaser.com/sitemap.xml
-
-# Bloquear archivos de desarrollo (si existen)
+Disallow: /prueba-movimiento/
+Disallow: /respaldo/
+Disallow: /cotizaciones/
+Disallow: /kit-b2b/
 Disallow: /email-automation/
 Disallow: /*.md
 Disallow: /*.txt
-Disallow: /INSTRUCCIONES_IMAGENES.md
-Disallow: /ARCHIVOS_NEcesarios.txt
-Disallow: /ANALISIS_PROFESIONAL_FALTANTE.md
+Disallow: /*.ps1
+Disallow: /*.bat
 
-# Permitir recursos importantes
-Allow: /index.html
-Allow: /logo.png
-Allow: /maquina-laser.jpg
-Allow: /styles.css
-Allow: /script.js
-Allow: /chatbot.js
-Allow: /form-handler.js
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+Sitemap: https://centralaser.com/sitemap.xml

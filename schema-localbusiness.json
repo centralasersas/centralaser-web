@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "CENTRALASER",
+  "description": "Corte láser industrial con fibra 3 kW, doblado, soldadura MIG, TIG y de punto, y pintura electrostática. Bogotá, Colombia.",
+  "url": "https://centralaser.com",
+  "telephone": "+57-301-431-9209",
+  "email": "comercial@centralaser.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Cl. 77 #28a-45",
+    "addressLocality": "Bogotá",
+    "addressRegion": "Bogotá D.C.",
+    "addressCountry": "CO"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "4.669469",
+    "longitude": "-74.0679542"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "priceRange": "$$",
+  "areaServed": { "@type": "Country", "name": "Colombia" },
+  "serviceType": "Corte láser industrial y metalmecánica de taller"
+}

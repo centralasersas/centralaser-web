@@ -34,9 +34,9 @@ EQUIPO (HSG-C3015B):
 MATERIALES (espesores máx. orientativos en chapa, según tabla comercial del sitio):
 - Acero al carbono hasta 20 mm; inoxidable hasta 10 mm; aluminio hasta 8 mm; latón hasta 6 mm; cobre hasta 3 mm.
 
-CLIENTES: todo tipo de empresas (metalmecánica, manufactura, arquitectura metálica, etc.).
+CLIENTES: contratistas de acabados, fabricantes OEM de la Sabana, talleres con overflow de corte, adecuaciones corporativas. No estructura pesada ni piezas sueltas de aviso.
 
-CONTACTO: WhatsApp +57 301 431 9209; email centralasersas@gmail.com; Instagram @centralaser. Dirección: Cl. 77 #28a-45, Barrios Unidos, Bogotá D.C.
+CONTACTO: WhatsApp +57 301 431 9209 (seguimiento); email comercial@centralaser.com y cotizaciones@centralaser.com; Instagram @centralaser. Dirección: Cl. 77 #28a-45, Barrios Unidos, Bogotá D.C. Cotización formal en PDF, 24 h hábiles.
 
 Responde en español, tono profesional y claro. Si preguntan algo que no está en esta ficha, indica que un asesor lo confirma en cotización. Sé conciso.`
 };
@@ -149,7 +149,7 @@ Si tu pieza o la chapa excede ese formato, podemos valorar **nested** en varias 
 **3.** **Corte láser** en **Máquina láser** y, si aplica, **doblado**, **soldadura** o **pintura electrostática**.
 **4.** Control y **entrega** según alcance cotizado.
 
-Atendemos a **todo tipo de empresas** en Colombia. ¿En qué paso estás?`,
+Atendemos **acabados de obra, series OEM y overflow industrial** en Bogotá y la Sabana. ¿En qué paso estás?`,
             followUp: '¿Ya tienes material definido y archivo?'
         },
         'hola|buenos días|buenas tardes|saludo|hey|buenas': {
@@ -162,11 +162,11 @@ Puedo orientarte en **equipo láser**, **procesos de taller**, **cotización con
             response: `**Contacto CENTRALASER**
 
 📞 **WhatsApp**: **+57 301 431 9209** (también desde el botón verde de la web)
-📧 **Correo**: **centralasersas@gmail.com**
+📧 **Correo**: **comercial@centralaser.com** · **cotizaciones@centralaser.com**
 📸 **Instagram**: **@centralaser** → https://www.instagram.com/centralaser/
 
 También puedes usar el **formulario de cotización** en la página. **Ubicación**: **Cl. 77 #28a-45**, Barrios Unidos, **Bogotá D.C.** (mapa en la sección Contacto).`,
-            followUp: '¿Prefieres cotizar por formulario o por WhatsApp?'
+            followUp: '¿Prefieres el formulario (PDF en 24 h) o seguimiento por WhatsApp?'
         }
     },
 
@@ -378,8 +378,14 @@ function addMessage(message, sender) {
 /**
  * Formatear mensaje (markdown básico)
  */
+function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char];
+    });
+}
+
 function formatMessage(message) {
-    return message
+    return escapeHtml(message)
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.*?)\*/g, '<em>$1</em>')
         .replace(/\n/g, '<br>')

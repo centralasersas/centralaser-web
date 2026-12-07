@@ -13,6 +13,12 @@ hero-video.mp4
 herovideo2.mp4
 *.tmp.mp4
 
+# Secretos
+.env
+.env.*
+*.pem
+credentials.json
+
 # Sistema
 .DS_Store
 Thumbs.db

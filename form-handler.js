@@ -42,51 +42,66 @@ document.addEventListener('DOMContentLoaded', function() {
 
             const files = e.dataTransfer.files;
             if (files.length > 0) {
-                archivoInput.files = files;
+                archivoInput.files = keepAllowedFiles(files);
                 updateFileList();
             }
         });
 
         archivoInput.addEventListener('change', function() {
+            archivoInput.files = keepAllowedFiles(archivoInput.files);
             updateFileList();
         });
     }
 
-    function updateFileList() {
-        if (!fileList) return;
+    const ALLOWED_EXT = { dxf: 1, dwg: 1, pdf: 1, ai: 1, svg: 1, eps: 1 };
 
-        const files = archivoInput.files;
-        fileList.innerHTML = '';
+    function extensionOf(name) {
+        const clean = String(name || '').toLowerCase();
+        const dot = clean.lastIndexOf('.');
+        return dot > 0 ? clean.slice(dot + 1) : '';
+    }
 
-        if (files.length === 0) return;
-
-        for (let i = 0; i < files.length; i++) {
-            const file = files[i];
-            const fileSizeMB = (file.size / (1024 * 1024)).toFixed(2);
-
-            if (file.size > 10 * 1024 * 1024) {
-                showMessage(`El archivo "${file.name}" excede el tamaño máximo de 10 MB.`, 'error');
+    function keepAllowedFiles(list) {
+        const dt = new DataTransfer();
+        let rejected = false;
+        for (let i = 0; i < list.length; i++) {
+            const file = list[i];
+            if (!ALLOWED_EXT[extensionOf(file.name)] || file.size > 10 * 1024 * 1024) {
+                rejected = true;
                 continue;
             }
+            dt.items.add(file);
+        }
+        if (rejected) {
+            showMessage('Solo se aceptan DXF, DWG, PDF, AI, SVG o EPS, de hasta 10 MB.', 'error');
+        }
+        return dt.files;
+    }
 
+    function updateFileList() {
+        if (!fileList) return;
+        fileList.replaceChildren();
+        const files = archivoInput.files;
+        for (let i = 0; i < files.length; i++) {
+            const file = files[i];
             const fileItem = document.createElement('div');
             fileItem.className = 'flex items-center justify-between bg-gray-700 rounded-lg p-3 mb-2';
-            fileItem.innerHTML = `
-                <div class="flex items-center space-x-3 flex-1">
-                    <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm text-white truncate">${file.name}</p>
-                        <p class="text-xs text-gray-400">${fileSizeMB} MB</p>
-                    </div>
-                </div>
-                <button type="button" class="ml-2 text-red-400 hover:text-red-300" onclick="removeFile(${i})">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            `;
+            const name = document.createElement('p');
+            name.className = 'text-sm text-white truncate';
+            name.textContent = file.name;
+            const size = document.createElement('p');
+            size.className = 'text-xs text-gray-400';
+            size.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+            const text = document.createElement('div');
+            text.className = 'flex-1 min-w-0';
+            text.append(name, size);
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'ml-2 text-red-400 hover:text-red-300 text-sm';
+            remove.setAttribute('aria-label', 'Quitar archivo');
+            remove.textContent = 'Quitar';
+            remove.addEventListener('click', function () { removeFile(i); });
+            fileItem.append(text, remove);
             fileList.appendChild(fileItem);
         }
     }
@@ -105,7 +120,12 @@ document.addEventListener('DOMContentLoaded', function() {
         updateFileList();
     };
 
+    const QUOTE_EMAIL = 'cotizaciones@centralaser.com';
     const ALCANCE_LABELS = {
+        'torre-lista': 'Torre lista (barandas, lockers, buzones, mueble de zonas comunes)',
+        'serie-oem': 'Serie OEM / contrato marco mensual',
+        'overflow': 'Overflow 48–72 h (corte lámina y tubo)',
+        'adecuacion': 'Adecuación corporativa / fit-out',
         'solo-corte': 'Solo corte láser',
         'corte-doblado': 'Corte + doblado de láminas',
         'corte-soldadura': 'Corte + soldadura (MIG / TIG / soldadura de punto)',
@@ -122,8 +142,8 @@ document.addEventListener('DOMContentLoaded', function() {
         'cobre': 'Cobre (hasta 3mm)'
     };
 
-    function buildWhatsAppMessage(formData, archivos) {
-        let message = 'Hola CENTRALASER, quiero solicitar una cotización:\n\n';
+    function buildQuoteMessage(formData, archivos) {
+        let message = 'Solicitud de cotización formal CENTRALASER\n\n';
         message += '*INFORMACIÓN DEL CLIENTE*\n';
         message += `• Nombre: ${formData.nombre}\n`;
         message += `• Empresa: ${formData.empresa}\n`;
@@ -172,6 +192,21 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
 
+        const autorizo = document.getElementById('autorizo');
+        if (!autorizo || !autorizo.checked) {
+            showMessage('Para cotizar necesitamos su autorización de tratamiento de datos.', 'error');
+            return;
+        }
+
+        if (archivoInput && archivoInput.files.length) {
+            const checked = keepAllowedFiles(archivoInput.files);
+            if (checked.length !== archivoInput.files.length) {
+                archivoInput.files = checked;
+                updateFileList();
+                return;
+            }
+        }
+
         submitBtn.disabled = true;
         submitText.classList.add('hidden');
         submitLoading.classList.remove('hidden');
@@ -195,19 +230,22 @@ document.addEventListener('DOMContentLoaded', function() {
         };
 
         try {
-            const message = buildWhatsAppMessage(formData, archivos);
+            const message = buildQuoteMessage(formData, archivos);
+            const subject = encodeURIComponent(`RFQ CENTRALASER — ${formData.empresa}`);
+            const body = encodeURIComponent(message);
+            const mailto = `mailto:${QUOTE_EMAIL}?subject=${subject}&body=${body}`;
+
+            window.location.href = mailto;
+
             const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-            localStorage.setItem('ultima_cotizacion', JSON.stringify(formData));
-
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-            showMessage('Se abrió WhatsApp con su solicitud. Envíe el mensaje para completar la cotización.', 'success');
+            showMessage('Se abrió su correo hacia cotizaciones@centralaser.com. Adjunte el DXF en ese mensaje. Recibirá PDF formal en 24 horas hábiles. WhatsApp queda como copia de seguimiento.', 'success');
             form.reset();
             updateFileList();
         } catch (error) {
-            console.error('Error al abrir WhatsApp:', error);
-            showMessage('No se pudo abrir WhatsApp. Intente de nuevo o escriba al 301 431 9209.', 'error');
+            console.error('Error al abrir la cotización:', error);
+            showMessage('No se pudo abrir el correo. Escriba a cotizaciones@centralaser.com o al 301 431 9209.', 'error');
         } finally {
             submitBtn.disabled = false;
             submitText.classList.remove('hidden');

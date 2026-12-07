@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "CENTRALASER",
+  "url": "https://centralaser.com",
+  "logo": "https://centralaser.com/logo.png",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+57-301-431-9209",
+    "contactType": "customer service",
+    "email": "comercial@centralaser.com",
+    "availableLanguage": "Spanish"
+  },
+  "sameAs": ["https://www.instagram.com/centralaser/"]
+}
